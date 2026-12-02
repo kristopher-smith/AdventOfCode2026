@@ -5,5 +5,7 @@
 /// and no day-specific type is needed at this level.
 public let allDays: [any Day] = [
     Day01(),
+    Day02(),
+    Day03(),
     // new days are added here by Scripts/new_day.sh
 ]
