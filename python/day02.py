@@ -27,20 +27,20 @@ class Day02:
     def part2(self, data: str) -> str:
         program = data.strip()
         pattern = "roygbv"
-
-        total_count = len(program)
-        unique_count = len(list(set(program)))
-        print((total_count - unique_count)*6)
-
-        distance = 0
+        counts = {c: program.count(c) for c in pattern}
         current = 0
-        for waypoint in program:
-            target = pattern.index(waypoint)
-            step = (target - current) % len(pattern)
-            if step == 0:
-                step = len(pattern)
+        distance = 0
 
-            distance += step
-            current = target
+        for _ in range(len(program)):
+            for d in range(6, 0, -1):
+                target = (current + d) % 6
+                color = pattern[target]
+                if counts[color] > 0:
+                    counts[color] -= 1
+                    distance += d
+                    current = target
+                    break
 
         return str(distance)
+
+
