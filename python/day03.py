@@ -13,7 +13,6 @@ class Day03:
     def part1(self, data: str) -> str:
         # Parse with lines(data) / words(data) / integers(data), or Grid(data).
         map = common.lines(data)
-        square_count = {}
         tree_loc = {}
 
         for idx, row in enumerate(map):
@@ -42,7 +41,28 @@ class Day03:
 
 
 
-    # Uncomment and fill in once part 2 is unlocked.
-    #
-    # def part2(self, data: str) -> str:
-    #     raise NotImplementedError
+    def part2(self, data: str) -> str:
+        grid = common.lines(data)
+
+        trees = []
+        for r, row in enumerate(grid):
+            for c in self.find_all_indices(row, '#'):
+                trees.append((r, c))
+        # print(trees)
+        tree_set = set(trees)
+        # print(tree_set)
+
+        count = 0
+        for r1, c1 in trees:
+            for r2, c2 in trees:
+                if (r1, c1) == (r2, c2):
+                    continue
+                dr = r2 - r1
+                dc = c2 - c1
+                # Rotate the side vector 90 degrees: (dr, dc) -> (-dc, dr)
+                r3, c3 = r2 - dc, c2 + dr
+                r4, c4 = r1 - dc, c1 + dr
+                if (r3, c3) in tree_set and (r4, c4) in tree_set:
+                    count += 1
+
+        return str(count // 4)
