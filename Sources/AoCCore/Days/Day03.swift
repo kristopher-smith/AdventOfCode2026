@@ -63,9 +63,40 @@ struct Day03: Day {
         return String(squareCount)
     }
 
+    // Add next to ColPair inside Day03.
+    private struct Point: Hashable {
+        let r: Int
+        let c: Int
+    }
+
     public func part2(_ data: String) -> String {
-        // Fill in once part 2 is unlocked.
-        return ""
+        let grid = data
+            .trimmingCharacters(in: .newlines)
+            .components(separatedBy: .newlines)
+
+        var trees: [Point] = []
+        for (r, row) in grid.enumerated() {
+            for c in findAllIndices(row, "#") {
+                trees.append(Point(r: r, c: c))
+            }
+        }
+        let treeSet = Set(trees)
+
+        var count = 0
+        for p1 in trees {
+            for p2 in trees where p1 != p2 {
+                let dr = p2.r - p1.r
+                let dc = p2.c - p1.c
+                // Rotate the side vector 90 degrees: (dr, dc) -> (-dc, dr)
+                let p3 = Point(r: p2.r - dc, c: p2.c + dr)
+                let p4 = Point(r: p1.r - dc, c: p1.c + dr)
+                if treeSet.contains(p3) && treeSet.contains(p4) {
+                    count += 1
+                }
+            }
+        }
+
+        return String(count / 4)
     }
 }
 
